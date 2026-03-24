@@ -1,26 +1,48 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <h1 @click="increase">
+    {{ count }}
+  </h1>
+  <div v-if="count>4">
+    4보다 큽니다.
+  </div>
+  <ul>
+    <FruitComp
+      v-for="fruit in fruits"
+      :key="fruit"
+      :name1="fruit"
+    >
+      {{ fruit }}
+    </FruitComp>
+  </ul>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import Fruit from './components/Fruit.vue'
 
-export default {
-  name: 'App',
-  components: {
-    HelloWorld
+export default ({
+  components : {
+    FruitComp : Fruit
+  },
+  data(){   // data : function(){
+    return {
+      count :  0,
+      fruits : ["apple" , "banana" , "cherry"]
+    }
+  },
+  methods: {
+    increase() {
+      this.count++;
+    }
   }
-}
+})
 </script>
 
+
+
+
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
+  h1 {font-size :  50px; color : red}
+  li {
+    font-size :  40px; color : blue
+  }
 </style>
